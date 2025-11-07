@@ -244,16 +244,19 @@ export default function SwapChatLanding() {
       </header>
 
       {/* Hero */}
-      <section className="relative z-10 flex flex-col items-center text-center pt-28 pb-14 px-6">
-        <h1 className="text-5xl md:text-6xl font-extrabold tracking-tight drop-shadow-[0_0_16px_rgba(153,69,255,.4)]">
-          <Typewriter
-            phrases={[
-              "Chat on Solana",
-              "Swap inside the chat",
-              "Fast. Cheap. On-chain.",
-            ]}
-          />
-        </h1>
+      <section className="relative z-10 flex flex-col items-center text-center pt-24 pb-12 px-4 sm:pt-28 sm:pb-14 sm:px-6">
+  <h1
+    className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight drop-shadow-[0_0_16px_rgba(153,69,255,.4)]"
+  >
+    <Typewriter
+      phrases={[
+        "Chat on Solana",
+        "Swap inside the chat",
+        "Fast Cheap On-chain",
+      ]}
+    />
+  </h1>
+
 
         <p className="mt-4 max-w-2xl text-white/80 text-lg">
           <b>SwapChat</b> lets you message anyone and swap tokens <i>inside the chat</i>. One window. Instant payments. Built for
