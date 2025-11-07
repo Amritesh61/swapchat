@@ -1,1 +1,219 @@
-<svg fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path fill-rule="evenodd" clip-rule="evenodd" d="M1.5 2.5h13v10a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1zM0 1h16v11.5a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 0 12.5zm3.75 4.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5M7 4.75a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0m1.75.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5" fill="#666"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 820" width="1440" height="820">
+  <defs>
+    <!-- Solana-ish gradient + soft shadow -->
+    <linearGradient id="g-header" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#9945FF"/>
+      <stop offset="0.5" stop-color="#80ECFF"/>
+      <stop offset="1" stop-color="#14F195"/>
+    </linearGradient>
+    <linearGradient id="g-chat" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b2430"/>
+      <stop offset="1" stop-color="#2a2f44"/>
+    </linearGradient>
+    <linearGradient id="g-pane" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#313746"/>
+      <stop offset="1" stop-color="#2a2f37"/>
+    </linearGradient>
+    <linearGradient id="g-bubble-me" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#66e6c2"/>
+      <stop offset="1" stop-color="#37d0ff"/>
+    </linearGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- background vignette -->
+  <rect width="1440" height="820" fill="#0c1116"/>
+  <rect width="1440" height="820" fill="url(#g-chat)" opacity="0.15"/>
+  <radialGradient id="v" cx="50%" cy="45%" r="65%">
+    <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+    <stop offset="1" stop-color="#000000" stop-opacity="0.6"/>
+  </radialGradient>
+  <rect width="1440" height="820" fill="url(#v)"/>
+
+  <!-- outer window card -->
+  <g transform="translate(110,70)">
+    <rect rx="26" ry="26" width="1220" height="680" fill="#121821" filter="url(#soft)"/>
+    <rect rx="26" ry="26" width="1220" height="680" fill="url(#g-pane)" opacity="0.4"/>
+
+    <!-- top bar -->
+    <g transform="translate(20,20)">
+      <rect rx="16" ry="16" width="1180" height="64" fill="#1a202b" />
+      <!-- brand / logo -->
+      <g transform="translate(18,12)">
+        <rect rx="12" ry="12" width="42" height="42" fill="#0f1420" />
+        <rect x="10" y="14" width="22" height="6" rx="3" fill="url(#g-header)"/>
+        <rect x="10" y="26" width="16" height="6" rx="3" fill="url(#g-header)"/>
+      </g>
+      <text x="80" y="42" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#e8f3ff" opacity="0.9">SwapChat</text>
+
+      <!-- search -->
+      <g transform="translate(280,12)">
+        <rect rx="18" ry="18" width="620" height="40" fill="#0f1420" opacity="0.9"/>
+        <circle cx="20" cy="20" r="7" fill="#a7b3c0"/>
+        <rect x="38" y="14" width="300" height="12" rx="6" fill="#6b7a8a" opacity="0.55"/>
+      </g>
+
+      <!-- connect wallet -->
+      <g transform="translate(920,8)">
+        <rect rx="18" ry="18" width="180" height="48" fill="url(#g-header)"/>
+        <text x="28" y="32" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#0e1020" font-weight="700">Connect Wallet</text>
+      </g>
+
+      <!-- avatar -->
+      <g transform="translate(1116,12)">
+        <circle cx="22" cy="22" r="22" fill="#f3cdb2"/>
+        <circle cx="22" cy="22" r="22" fill="#000" opacity="0.08"/>
+      </g>
+    </g>
+
+    <!-- left vertical toolbar -->
+    <g transform="translate(20,110)">
+      <rect rx="18" ry="18" width="68" height="560" fill="#222a35"/>
+      <!-- icons -->
+      <g transform="translate(18,24)">
+        <circle r="18" cx="16" cy="16" fill="#5f6b7a"/>
+        <circle r="18" cx="16" cy="76" fill="#404b59"/>
+        <circle r="18" cx="16" cy="136" fill="#404b59"/>
+        <circle r="18" cx="16" cy="196" fill="#404b59"/>
+        <circle r="18" cx="16" cy="256" fill="#404b59"/>
+        <circle r="18" cx="16" cy="496" fill="#404b59"/>
+        <!-- active highlight -->
+        <circle r="18" cx="16" cy="16" fill="url(#g-header)" opacity="0.9"/>
+      </g>
+    </g>
+
+    <!-- center column (lists) -->
+    <g transform="translate(108,110)">
+      <rect rx="22" ry="22" width="360" height="260" fill="#2a313e"/>
+      <!-- search box -->
+      <g transform="translate(20,18)">
+        <rect rx="18" ry="18" width="260" height="40" fill="#202734"/>
+        <circle cx="22" cy="20" r="6" fill="#93a2b4"/>
+        <rect x="40" y="14" width="180" height="12" rx="6" fill="#9fb1c7" opacity="0.55"/>
+        <rect x="300" y="8" width="40" height="24" rx="12" fill="#202734"/>
+        <text x="312" y="24" font-size="18" font-family="Arial" fill="#93a2b4">+</text>
+      </g>
+      <!-- list items -->
+      <g transform="translate(20,75)">
+        <!-- row -->
+        <g transform="translate(0,0)">
+          <circle cx="20" cy="20" r="14" fill="#66a6ff"/>
+          <rect x="44" y="10" width="200" height="10" rx="5" fill="#c8d4e0" opacity="0.9"/>
+          <rect x="44" y="26" width="260" height="8" rx="4" fill="#9fb1c7" opacity="0.5"/>
+        </g>
+        <g transform="translate(0,52)">
+          <circle cx="20" cy="20" r="14" fill="#66a6ff"/>
+          <rect x="44" y="10" width="200" height="10" rx="5" fill="#c8d4e0" opacity="0.9"/>
+          <rect x="44" y="26" width="260" height="8" rx="4" fill="#9fb1c7" opacity="0.5"/>
+        </g>
+        <g transform="translate(0,104)">
+          <circle cx="20" cy="20" r="14" fill="#a7ffb7"/>
+          <rect x="44" y="10" width="200" height="10" rx="5" fill="#c8d4e0" opacity="0.9"/>
+          <rect x="44" y="26" width="260" height="8" rx="4" fill="#9fb1c7" opacity="0.5"/>
+        </g>
+        <g transform="translate(0,156)">
+          <rect x="0" y="0" width="40" height="40" rx="12" fill="url(#g-header)"/>
+          <rect x="52" y="10" width="180" height="10" rx="5" fill="#c8d4e0" opacity="0.9"/>
+          <rect x="52" y="26" width="200" height="8" rx="4" fill="#9fb1c7" opacity="0.5"/>
+        </g>
+      </g>
+
+      <!-- friends list panel -->
+      <g transform="translate(0,300)">
+        <rect rx="22" ry="22" width="360" height="260" fill="#2a313e"/>
+        <g transform="translate(20,20)">
+          <rect rx="18" ry="18" width="260" height="40" fill="#202734"/>
+          <circle cx="22" cy="20" r="6" fill="#93a2b4"/>
+          <rect x="40" y="14" width="180" height="12" rx="6" fill="#9fb1c7" opacity="0.55"/>
+          <rect x="300" y="8" width="40" height="24" rx="12" fill="#202734"/>
+          <text x="312" y="24" font-size="18" font-family="Arial" fill="#93a2b4">+</text>
+        </g>
+        <!-- friend rows -->
+        <g transform="translate(20,78)">
+          <g transform="translate(0,0)">
+            <circle cx="20" cy="20" r="14" fill="#66a6ff"/>
+            <rect x="44" y="10" width="200" height="10" rx="5" fill="#c8d4e0"/>
+            <rect x="44" y="26" width="220" height="8" rx="4" fill="#9fb1c7" opacity="0.5"/>
+          </g>
+          <g transform="translate(0,52)">
+            <circle cx="20" cy="20" r="14" fill="#f6b082"/>
+            <rect x="44" y="10" width="200" height="10" rx="5" fill="#c8d4e0"/>
+            <rect x="44" y="26" width="220" height="8" rx="4" fill="#9fb1c7" opacity="0.5"/>
+          </g>
+          <g transform="translate(0,104)">
+            <circle cx="20" cy="20" r="14" fill="#c3ff8a"/>
+            <rect x="44" y="10" width="200" height="10" rx="5" fill="#c8d4e0"/>
+            <rect x="44" y="26" width="220" height="8" rx="4" fill="#9fb1c7" opacity="0.5"/>
+          </g>
+          <g transform="translate(0,156)">
+            <circle cx="20" cy="20" r="14" fill="#9d7bff"/>
+            <rect x="44" y="10" width="200" height="10" rx="5" fill="#c8d4e0"/>
+            <rect x="44" y="26" width="220" height="8" rx="4" fill="#9fb1c7" opacity="0.5"/>
+          </g>
+        </g>
+      </g>
+
+    <!-- right chat area -->
+    <g transform="translate(488,110)">
+      <rect rx="26" ry="26" width="712" height="560" fill="#1e242f"/>
+      <rect rx="26" ry="26" width="712" height="560" fill="url(#g-header)" opacity="0.08"/>
+
+      <!-- chat header -->
+      <g transform="translate(24,18)">
+        <circle cx="28" cy="26" r="18" fill="#66a6ff"/>
+        <rect x="58" y="16" width="220" height="14" rx="7" fill="#d9e4f2" opacity="0.95"/>
+        <rect x="58" y="36" width="160" height="10" rx="5" fill="#9fb1c7" opacity="0.6"/>
+        <!-- header icons -->
+        <g transform="translate(600,12)">
+          <rect x="0" y="0" width="24" height="24" rx="6" fill="#2a3442"/>
+          <rect x="36" y="0" width="24" height="24" rx="6" fill="#2a3442"/>
+          <rect x="72" y="0" width="24" height="24" rx="6" fill="#2a3442"/>
+        </g>
+      </g>
+
+      <!-- chat bubble: them -->
+      <g transform="translate(24,120)">
+        <circle cx="18" cy="18" r="14" fill="#f6b082"/>
+        <rect x="44" y="0" width="360" height="32" rx="16" fill="#2b3341"/>
+        <rect x="44" y="48" width="560" height="32" rx="16" fill="#2b3341"/>
+      </g>
+
+      <!-- chat bubble: me -->
+      <g transform="translate(110,210)">
+        <rect x="250" y="0" width="310" height="32" rx="16" fill="url(#g-bubble-me)"/>
+        <rect x="196" y="48" width="370" height="32" rx="16" fill="url(#g-bubble-me)"/>
+      </g>
+
+      <!-- small reply -->
+      <g transform="translate(24,300)">
+        <circle cx="18" cy="18" r="14" fill="#9d7bff"/>
+        <rect x="44" y="0" width="230" height="28" rx="14" fill="#2b3341"/>
+        <rect x="44" y="40" width="180" height="28" rx="14" fill="#2b3341"/>
+      </g>
+
+      <!-- payment card -->
+      <g transform="translate(430,352)">
+        <rect rx="14" ry="14" width="240" height="110" fill="url(#g-bubble-me)"/>
+        <circle cx="32" cy="36" r="16" fill="#0e1220"/>
+        <rect x="56" y="26" width="120" height="10" rx="5" fill="#0e1220" opacity="0.8"/>
+        <rect x="56" y="46" width="90" height="10" rx="5" fill="#0e1220" opacity="0.7"/>
+        <rect x="20" y="78" width="190" height="10" rx="5" fill="#0e1220" opacity="0.6"/>
+      </g>
+
+      <!-- input bar -->
+      <g transform="translate(24,496)">
+        <rect rx="18" ry="18" width="664" height="56" fill="#222a35"/>
+        <rect x="56" y="18" width="280" height="18" rx="9" fill="#9fb1c7" opacity="0.45"/>
+        <rect x="620" y="10" width="28" height="28" rx="8" fill="#2a3442"/>
+        <rect x="580" y="10" width="28" height="28" rx="8" fill="#2a3442"/>
+        <rect x="540" y="10" width="28" height="28" rx="8" fill="#2a3442"/>
+        <rect x="14" y="14" width="28" height="28" rx="8" fill="#2a3442"/>
+      </g>
+    </g>
+
+    </g>
+  </g>
+</svg>

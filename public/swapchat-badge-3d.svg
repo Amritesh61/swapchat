@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <!-- Solana-style gradient -->
+    <linearGradient id="solana" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9945FF"/>
+      <stop offset="0.5" stop-color="#80ECFF"/>
+      <stop offset="1" stop-color="#14F195"/>
+    </linearGradient>
+
+    <!-- Dark panel gradient -->
+    <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0c121a"/>
+      <stop offset="1" stop-color="#111826"/>
+    </linearGradient>
+
+    <!-- Outer neon rim gradient -->
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7FEAFF"/>
+      <stop offset="1" stop-color="#7FEAFF"/>
+    </linearGradient>
+
+    <!-- Soft glow and shadow filters -->
+    <filter id="softShadow" x="-40%" y="-40%" width="180%" height="180%">
+      <feDropShadow dx="0" dy="12" stdDeviation="18" flood-color="rgba(0,0,0,.45)"/>
+    </filter>
+
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="12" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Inner shadow for the panel -->
+    <filter id="innerShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feOffset dx="0" dy="2"/>
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feComposite in2="SourceAlpha" operator="arithmetic" k2="-1" k3="1" result="inner"/>
+      <feColorMatrix in="inner" type="matrix"
+        values="0 0 0 0 0
+                0 0 0 0 0
+                0 0 0 0 0
+                0 0 0 .75 0"/>
+      <feComposite in="SourceGraphic" operator="over"/>
+    </filter>
+
+    <!-- Specular highlight -->
+    <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".18"/>
+      <stop offset=".5" stop-color="#ffffff" stop-opacity=".05"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- === OUTER BADGE (transparent background outside) === -->
+  <!-- Neon rim glow -->
+  <rect x="24" y="24" width="464" height="464" rx="96" ry="96"
+        fill="none" stroke="url(#rim)" stroke-width="18" opacity=".75" filter="url(#glow)"/>
+  <!-- Slight outer glow shadow for depth -->
+  <rect x="24" y="24" width="464" height="464" rx="96" ry="96"
+        fill="none" stroke="#7FEAFF" stroke-width="4" opacity=".25"/>
+
+  <!-- Inner dark panel -->
+  <g filter="url(#softShadow)">
+    <rect x="56" y="56" width="400" height="400" rx="72" ry="72"
+          fill="url(#panel)" filter="url(#innerShadow)"/>
+  </g>
+
+  <!-- Top specular sweep -->
+  <path d="M88,130 Q256,80 424,130 v40 H88z" fill="url(#shine)" />
+
+  <!-- === CHAT LINES (3D-ish) === -->
+  <!-- Shadow/extrusion duplicates -->
+  <g opacity=".35">
+    <rect x="140" y="206" width="232" height="38" rx="16" fill="#000" transform="translate(0,5)" />
+    <rect x="140" y="258" width="232" height="38" rx="16" fill="#000" transform="translate(0,4)" />
+    <rect x="140" y="310" width="180" height="38" rx="16" fill="#000" transform="translate(0,3)" />
+  </g>
+
+  <!-- Bars with solana gradient + subtle inner glow -->
+  <rect x="140" y="200" width="232" height="38" rx="16" fill="url(#solana)" filter="url(#glow)"/>
+  <rect x="140" y="252" width="232" height="38" rx="16" fill="url(#solana)" />
+  <rect x="140" y="304" width="180" height="38" rx="16" fill="url(#solana)" />
+
+  <!-- Small glossy highlight along top of bars -->
+  <g opacity=".25">
+    <rect x="145" y="204" width="222" height="6" rx="3" fill="#fff"/>
+    <rect x="145" y="256" width="222" height="6" rx="3" fill="#fff"/>
+    <rect x="145" y="308" width="170" height="6" rx="3" fill="#fff"/>
+  </g>
+</svg>
